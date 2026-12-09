@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF7F2" />
+  <title>Chamseddine &amp; Wiem — Wedding Invitation</title>
+  <meta name="description" content="You are warmly invited to celebrate the wedding of Chamseddine &amp; Wiem on Monday, 21 December 2026 at 18:00 — Palais Kobbet Ennhas, Manouba." />
+
+  <!-- Open Graph / Messaging Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Chamseddine &amp; Wiem — Wedding Invitation" />
+  <meta property="og:description" content="Monday, 21 December 2026 · 18:00 · Palais Kobbet Ennhas, Manouba" />
+
+  <!-- Inline Champagne-Gold Monogram Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232A2623' stroke='%23A9864B' stroke-width='3'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Georgia,serif' font-size='21' fill='%23FAF7F2'%3EC%26W%3C/text%3E%3C/svg%3E" />
+
+  <!-- Luxury Bilingual Typography (EN + AR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="paper-grain">
+  <!-- Ambient soft champagne aura -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- ========================================================= -->
+  <!-- STAGE 1: ANIMATED WAX-SEAL ENVELOPE COVER                 -->
+  <!-- ========================================================= -->
+  <section id="envelope-overlay" class="envelope-overlay" aria-label="Wedding invitation envelope">
+    <div class="envelope-inner">
+      <!-- Top Language Switcher -->
+      <div class="lang-toggle" role="group" aria-label="Language selection">
+        <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang-btn="ar" aria-pressed="false">العربية</button>
+      </div>
+
+      <!-- Tactile Ivory Envelope Card -->
+      <div class="envelope-card">
+        <div class="envelope-flap" aria-hidden="true">
+          <svg viewBox="0 0 360 112" preserveAspectRatio="none">
+            <polygon points="0,0 360,0 180,100" fill="var(--env-flap)" />
+            <polyline points="0,0 180,100 360,0" fill="none" stroke="var(--border-gold)" stroke-width="1.5" />
+          </svg>
+        </div>
+
+        <!-- Embossed Gold Wax Seal -->
+        <div class="wax-seal-wrap">
+          <button
+            type="button"
+            id="wax-seal-btn"
+            class="wax-seal-btn"
+            aria-label="Open invitation"
+          >
+            <span class="wax-seal-ring" aria-hidden="true"></span>
+            <span class="wax-seal-monogram" data-i18n="monogram">C&amp;W</span>
+          </button>
+        </div>
+
+        <div class="envelope-body">
+          <p class="eyebrow tracking-latin" data-i18n="envFor">Invitation For</p>
+          <div class="guest-glow-badge">
+            <p class="guest-name-display guest-glow-text guest-name-env"></p>
+          </div>
+          <button type="button" id="open-envelope-btn" class="primary-btn tracking-latin" data-i18n="envBtn">
+            Open Invitation
+          </button>
+        </div>
+      </div>
+
+      <p class="envelope-hint" data-i18n="envHint">21 December 2026 · 18:00 · Palais Kobbet Ennhas</p>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- STAGE 2: BRIEF & CLEAR SINGLE-CARD INVITATION             -->
+  <!-- ========================================================= -->
+  <main id="invitation-main" class="invitation-shell" aria-hidden="true">
+    <article class="invite-card">
+      <!-- Subtle Inner Gold Frame Corners -->
+      <span class="card-inner-frame" aria-hidden="true"></span>
+
+      <!-- Top Bar: Monogram & EN/AR Toggle -->
+      <header class="card-header">
+        <span class="monogram-mark" data-i18n="monogramSpaced">C &amp; W</span>
+        <div class="lang-toggle lang-toggle-compact" role="group" aria-label="Language selection">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="ar" aria-pressed="false">عربي</button>
+        </div>
+      </header>
+
+      <!-- Delicate Champagne-Gold Filigree Ornament -->
+      <div class="crest-ornament reveal-step delay-1" aria-hidden="true">
+        <svg width="136" height="32" viewBox="0 0 160 40" fill="none" stroke="currentColor" stroke-width="1.15">
+          <path d="M10 20 H56 M104 20 H150" opacity="0.55" />
+          <path d="M80 5 C86 14, 92 17, 100 20 C92 23, 86 26, 80 35 C74 26, 68 23, 60 20 C68 17, 74 14, 80 5 Z" fill="var(--accent-soft)" />
+          <circle cx="80" cy="20" r="2.8" fill="currentColor" />
+          <circle cx="51" cy="20" r="1.4" fill="currentColor" />
+          <circle cx="109" cy="20" r="1.4" fill="currentColor" />
+        </svg>
+      </div>
+
+      <!-- Personalized Glowing Guest Name (Sized cleanly below Couple Names) -->
+      <div class="guest-section reveal-step delay-1">
+        <div class="guest-glow-badge">
+          <span class="salutation-prefix" data-i18n="salutationPrefix">Dear</span>
+          <p class="guest-name-display guest-glow-text guest-name-card"></p>
+        </div>
+        <p class="invite-lead" data-i18n="inviteLine">
+          You are warmly invited to celebrate the wedding of
+        </p>
+      </div>
+
+      <!-- Hero Couple Names (Clear Visual Focal Point) -->
+      <h1 id="couple-names-heading" class="couple-names reveal-step delay-2">
+        Chamseddine <span class="amp">&amp;</span> Wiem
+      </h1>
+
+      <!-- Key Wedding Details Box -->
+      <section class="details-box reveal-step delay-2" aria-label="Wedding date, time, and location">
+        <div class="details-top-row">
+          <div class="detail-cell">
+            <span class="detail-label tracking-latin" data-i18n="labelDate">Date</span>
+            <strong class="detail-value" data-i18n="valDate">Mon, 21 Dec 2026</strong>
+          </div>
+          <div class="detail-divider" aria-hidden="true"></div>
+          <div class="detail-cell">
+            <span class="detail-label tracking-latin" data-i18n="labelTime">Time</span>
+            <strong class="detail-value" dir="ltr">18:00</strong>
+          </div>
+        </div>
+        <div class="detail-venue">
+          <span class="detail-label tracking-latin" data-i18n="labelVenue">Location</span>
+          <strong class="detail-venue-name" data-i18n="valVenue">Palais Kobbet Ennhas, Manouba</strong>
+        </div>
+      </section>
+
+      <!-- Special Signature Countdown Jewel Box -->
+      <section class="countdown-jewel-box reveal-step delay-3" aria-label="Countdown to the wedding">
+        <div class="countdown-header">
+          <span class="cd-line" aria-hidden="true"></span>
+          <span class="cd-heading tracking-latin" data-i18n="cdHeading">Counting Down</span>
+          <span class="cd-line" aria-hidden="true"></span>
+        </div>
+
+        <div id="countdown-grid" class="countdown-grid" dir="ltr">
+          <div class="cd-unit">
+            <span id="cd-days" class="cd-num">--</span>
+            <span class="cd-lbl" data-i18n="cdDays">Days</span>
+          </div>
+          <span class="cd-colon" aria-hidden="true">:</span>
+          <div class="cd-unit">
+            <span id="cd-hours" class="cd-num">--</span>
+            <span class="cd-lbl" data-i18n="cdHours">Hrs</span>
+          </div>
+          <span class="cd-colon" aria-hidden="true">:</span>
+          <div class="cd-unit">
+            <span id="cd-mins" class="cd-num">--</span>
+            <span class="cd-lbl" data-i18n="cdMins">Min</span>
+          </div>
+          <span class="cd-colon" aria-hidden="true">:</span>
+          <div class="cd-unit">
+            <span id="cd-secs" class="cd-num cd-num-accent">--</span>
+            <span class="cd-lbl" data-i18n="cdSecs">Sec</span>
+          </div>
+        </div>
+
+        <p id="countdown-live-msg" class="countdown-live-msg hidden" data-i18n="cdLiveMsg">
+          Today is the celebration!
+        </p>
+      </section>
+
+      <!-- Single Primary Action: Google Maps -->
+      <div class="maps-cta-wrap reveal-step delay-4">
+        <a
+          id="maps-link"
+          href="https://maps.google.com/?q=36.80977,10.09366"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="primary-btn tracking-latin"
+          data-i18n="btnMaps"
+        >
+          Open in Google Maps ↗
+        </a>
+      </div>
+
+      <!-- Always-Visible Compact Location QR Box -->
+      <section class="qr-box reveal-step delay-4" aria-label="Venue GPS QR code">
+        <div class="qr-frame">
+          <img
+            src="assets/venue-qr.svg"
+            alt="QR code for Palais Kobbet Ennhas, Manouba Google Maps location"
+            width="86"
+            height="86"
+            loading="eager"
+          />
+        </div>
+        <div class="qr-meta">
+          <p class="qr-title" data-i18n="qrTitle">Scan for GPS Location</p>
+          <p class="qr-desc" data-i18n="qrDesc">53 Ave Habib Bourguiba, La Manouba</p>
+          <button type="button" id="copy-map-btn" class="copy-link-btn" data-i18n="btnCopy">
+            Copy Maps Link
+          </button>
+        </div>
+      </section>
+
+      <!-- Warm 1-Line Closing -->
+      <footer class="card-footer reveal-step delay-4">
+        <p data-i18n="closing">We look forward to celebrating with you.</p>
+      </footer>
+    </article>
+  </main>
+
+  <!-- Subtle Notification Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

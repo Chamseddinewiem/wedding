@@ -1,0 +1,25 @@
+# Strictly protect private guest data, generated spreadsheets, logs, internal tracking, and credentials
+private/
+PROJECT_STATUS.md
+*.xlsx
+*.xls
+*.csv
+*guest_list*
+*guests*
+*send_log*
+*.log
+.env
+.env.*
+credentials*.json
+token*.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Dependencies & scratch files
+node_modules/
+__pycache__/
+*.pyc
