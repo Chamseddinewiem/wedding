@@ -92,6 +92,15 @@ body {
   z-index: 0;
 }
 
+.celebration-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 55;
+}
+
 /* Reset uppercase/letter-spacing cleanly for Arabic */
 html[lang="ar"] .tracking-latin {
   letter-spacing: 0 !important;
@@ -252,12 +261,13 @@ html[lang="ar"] .guest-name-card {
     radial-gradient(rgba(169, 134, 75, 0.07) 1px, transparent 0),
     radial-gradient(ellipse at top center, rgba(212, 175, 102, 0.18) 0%, transparent 65%);
   background-size: 20px 20px, 100% 100%;
-  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.85s ease;
 }
 
 .envelope-overlay.is-opened {
   opacity: 0;
-  transform: scale(1.03) translateY(-12px);
+  transform: scale(1.06) translateY(-18px);
+  filter: blur(4px);
   pointer-events: none;
 }
 
@@ -272,21 +282,64 @@ html[lang="ar"] .guest-name-card {
 }
 
 .envelope-card {
+  position: relative;
   width: 100%;
   border-radius: 20px;
-  overflow: hidden;
+  overflow: visible;
   background-color: var(--env-body);
   border: 1px solid var(--border-gold);
   box-shadow: var(--shadow-card);
-  perspective: 900px;
+  perspective: 1000px;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.7s ease;
+}
+
+.envelope-overlay.is-opening .envelope-card {
+  transform: translateY(10px) scale(0.99);
+  box-shadow: 0 28px 66px rgba(169, 134, 75, 0.22);
+}
+
+/* Inner Ivory Letter Card that rises smoothly out of the envelope pocket */
+.envelope-letter-peek {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 14px;
+  height: 92px;
+  border-radius: 14px 14px 6px 6px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF5EC 100%);
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 8px 24px rgba(42, 38, 35, 0.10);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 18px;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, opacity 0.45s ease 0.16s;
+}
+
+.letter-peek-monogram {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--accent-gold);
+}
+
+.envelope-overlay.is-opening .envelope-letter-peek {
+  opacity: 1;
+  transform: translateY(-48px) scale(1);
 }
 
 .envelope-flap {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   width: 100%;
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
   transform-origin: top center;
-  transition: transform 0.62s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.72s cubic-bezier(0.34, 1.15, 0.64, 1) 0.1s, opacity 0.45s ease 0.36s;
 }
 
 .envelope-flap svg {
@@ -296,15 +349,63 @@ html[lang="ar"] .guest-name-card {
 }
 
 .envelope-overlay.is-opening .envelope-flap {
-  transform: rotateX(165deg);
+  transform: rotateX(175deg);
+  opacity: 0.72;
 }
 
 .wax-seal-wrap {
   position: relative;
-  z-index: 3;
+  z-index: 4;
   margin-top: -42px;
   display: flex;
   justify-content: center;
+  align-items: center;
+}
+
+/* Expanding golden shockwave rings when seal breaks */
+@keyframes sealRippleOut {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+.seal-ripple {
+  position: absolute;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  border: 2px solid rgba(212, 175, 102, 0.85);
+  box-shadow: 0 0 18px rgba(212, 175, 102, 0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.envelope-overlay.is-opening .seal-ripple {
+  animation: sealRippleOut 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.envelope-overlay.is-opening .seal-ripple-2 {
+  animation: sealRippleOut 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards;
+}
+
+@keyframes sealIdlePulse {
+  0%, 100% {
+    box-shadow:
+      0 10px 24px rgba(42, 38, 35, 0.24),
+      0 0 0 0 rgba(196, 154, 76, 0.40),
+      inset 0 2px 5px rgba(255, 255, 255, 0.28);
+  }
+  50% {
+    box-shadow:
+      0 12px 28px rgba(42, 38, 35, 0.26),
+      0 0 0 10px rgba(196, 154, 76, 0),
+      inset 0 2px 5px rgba(255, 255, 255, 0.38);
+  }
 }
 
 .wax-seal-btn {
@@ -318,15 +419,20 @@ html[lang="ar"] .guest-name-card {
   align-items: center;
   justify-content: center;
   background: radial-gradient(circle at 34% 28%, var(--seal-top), var(--seal-bottom));
-  box-shadow:
-    0 10px 24px rgba(42, 38, 35, 0.24),
-    inset 0 2px 5px rgba(255, 255, 255, 0.28);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: sealIdlePulse 2.6s ease-in-out infinite;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, filter 0.35s ease;
 }
 
 .wax-seal-btn:hover,
 .wax-seal-btn:active {
-  transform: scale(1.07);
+  transform: scale(1.08);
+}
+
+.envelope-overlay.is-opening .wax-seal-btn {
+  animation: none;
+  transform: scale(1.22) rotate(14deg);
+  opacity: 0;
+  filter: brightness(1.45);
 }
 
 .wax-seal-ring {
@@ -345,6 +451,10 @@ html[lang="ar"] .guest-name-card {
 }
 
 .envelope-body {
+  position: relative;
+  z-index: 2;
+  background-color: var(--env-body);
+  border-radius: 0 0 20px 20px;
   padding: 16px 22px 24px;
   display: flex;
   flex-direction: column;
@@ -713,12 +823,49 @@ html[lang="ar"] .couple-names .amp {
 }
 
 /* ==========================================================================
-   Staggered Reveal After Opening Envelope
+   Staggered Grand Reveal & Gold Foil Sheen After Opening Envelope
    ========================================================================== */
+.invite-card {
+  overflow: hidden;
+}
+
+.invite-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(235, 206, 145, 0.26) 46%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(235, 206, 145, 0.22) 54%,
+    transparent 80%
+  );
+  transform: translateX(-130%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+@keyframes foilSheenSweep {
+  0% { transform: translateX(-130%); opacity: 0.9; }
+  100% { transform: translateX(130%); opacity: 0; }
+}
+
+@keyframes cardGrandRise {
+  0% {
+    opacity: 0.35;
+    transform: translateY(28px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
@@ -726,13 +873,36 @@ html[lang="ar"] .couple-names .amp {
   }
 }
 
-.invitation-shell.is-revealed .reveal-step {
-  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes countdownShimmer {
+  0%, 82%, 100% { transform: translateX(-140%); opacity: 0; }
+  88% { opacity: 0.8; }
+  98% { transform: translateX(140%); opacity: 0; }
 }
-.invitation-shell.is-revealed .delay-1 { animation-delay: 0.06s; }
-.invitation-shell.is-revealed .delay-2 { animation-delay: 0.16s; }
-.invitation-shell.is-revealed .delay-3 { animation-delay: 0.26s; }
-.invitation-shell.is-revealed .delay-4 { animation-delay: 0.36s; }
+
+.countdown-jewel-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(226, 192, 125, 0.16) 50%, transparent 70%);
+  pointer-events: none;
+  animation: countdownShimmer 7.5s ease-in-out infinite;
+}
+
+.invitation-shell.is-revealed .invite-card {
+  animation: cardGrandRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.invitation-shell.is-revealed .invite-card::after {
+  animation: foilSheenSweep 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.invitation-shell.is-revealed .reveal-step {
+  animation: fadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.invitation-shell.is-revealed .delay-1 { animation-delay: 0.12s; }
+.invitation-shell.is-revealed .delay-2 { animation-delay: 0.24s; }
+.invitation-shell.is-revealed .delay-3 { animation-delay: 0.38s; }
+.invitation-shell.is-revealed .delay-4 { animation-delay: 0.50s; }
 
 /* ==========================================================================
    Toast Feedback

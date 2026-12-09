@@ -26,6 +26,9 @@
   <!-- Ambient soft champagne aura -->
   <div class="ambient-glow" aria-hidden="true"></div>
 
+  <!-- Lightweight 60fps Champagne-Gold Sparkle & Petal Canvas -->
+  <canvas id="celebration-canvas" class="celebration-canvas" aria-hidden="true"></canvas>
+
   <!-- ========================================================= -->
   <!-- STAGE 1: ANIMATED WAX-SEAL ENVELOPE COVER                 -->
   <!-- ========================================================= -->
@@ -39,6 +42,11 @@
 
       <!-- Tactile Ivory Envelope Card -->
       <div class="envelope-card">
+        <!-- Inner Ivory Letter Peek (Slides upward as flap unfolds) -->
+        <div class="envelope-letter-peek" aria-hidden="true">
+          <span class="letter-peek-monogram" data-i18n="monogramSpaced">C &amp; W</span>
+        </div>
+
         <div class="envelope-flap" aria-hidden="true">
           <svg viewBox="0 0 360 112" preserveAspectRatio="none">
             <polygon points="0,0 360,0 180,100" fill="var(--env-flap)" />
@@ -48,6 +56,8 @@
 
         <!-- Embossed Gold Wax Seal -->
         <div class="wax-seal-wrap">
+          <span class="seal-ripple" aria-hidden="true"></span>
+          <span class="seal-ripple seal-ripple-2" aria-hidden="true"></span>
           <button
             type="button"
             id="wax-seal-btn"
