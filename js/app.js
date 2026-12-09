@@ -44,7 +44,9 @@
       qrDesc: '53 Ave Habib Bourguiba, La Manouba',
       btnCopy: 'Copy Maps Link',
       closing: 'We look forward to celebrating with you.',
-      toastCopied: 'Google Maps link copied!'
+      toastCopied: 'Google Maps link copied!',
+      musicMuteLabel: 'Mute background music',
+      musicPlayLabel: 'Play background music'
     },
     ar: {
       dir: 'rtl',
@@ -75,7 +77,9 @@
       qrDesc: '53 شارع الحبيب بورقيبة، منوبة',
       btnCopy: 'نسخ رابط الموقع',
       closing: 'يسعدنا حضوركم ومشاركتنا فرحتنا.',
-      toastCopied: 'تم نسخ رابط الموقع!'
+      toastCopied: 'تم نسخ رابط الموقع!',
+      musicMuteLabel: 'كتم الموسيقى',
+      musicPlayLabel: 'تشغيل الموسيقى'
     }
   };
 
@@ -190,6 +194,10 @@
     document.querySelectorAll('.guest-name-display').forEach((el) => {
       el.textContent = displayGuest;
     });
+
+    if (typeof ambientMusic !== 'undefined' && ambientMusic.syncButtonUi) {
+      ambientMusic.syncButtonUi();
+    }
   }
 
   /**
@@ -318,6 +326,207 @@
     rafId = window.requestAnimationFrame(frame);
   }
 
+  /**
+   * Soft Romantic Felt-Piano & Celestial Harp Synthesizer (Web Audio API)
+   * Starts gently when the guest taps Open Invitation, pauses when app/tab hides,
+   * and toggles smoothly via the corner mute/unmute button.
+   * Zero external audio dependencies — works reliably on iOS Safari & Android Chrome.
+   */
+  const ambientMusic = (() => {
+    let ctx = null;
+    let masterGain = null;
+    let reverbNode = null;
+    let loopTimer = null;
+    let isPlaying = false;
+    let userMuted = false;
+    let stepIndex = 0;
+
+    // Tender romantic bridal progression in D Major (frequencies in Hz)
+    // Dmaj9 -> A/C# -> Bm7 -> Gmaj7 -> Em7 -> A7sus4
+    const PHRASE = [
+      // Bar 1: Dmaj9
+      { notes: [146.83, 293.66], dur: 2.8, vol: 0.20 },
+      { notes: [369.99], dur: 1.9, vol: 0.16 },
+      { notes: [440.00], dur: 1.9, vol: 0.15 },
+      { notes: [659.25], dur: 2.6, vol: 0.14 },
+      // Bar 2: A/C#
+      { notes: [138.59, 277.18], dur: 2.8, vol: 0.19 },
+      { notes: [329.63], dur: 1.9, vol: 0.16 },
+      { notes: [440.00], dur: 1.9, vol: 0.15 },
+      { notes: [554.37], dur: 2.6, vol: 0.14 },
+      // Bar 3: Bm7
+      { notes: [123.47, 246.94], dur: 2.8, vol: 0.20 },
+      { notes: [293.66], dur: 1.9, vol: 0.16 },
+      { notes: [369.99], dur: 1.9, vol: 0.15 },
+      { notes: [587.33], dur: 2.6, vol: 0.14 },
+      // Bar 4: Gmaj7
+      { notes: [196.00, 293.66], dur: 2.8, vol: 0.19 },
+      { notes: [369.99], dur: 1.9, vol: 0.15 },
+      { notes: [493.88], dur: 1.9, vol: 0.15 },
+      { notes: [739.99], dur: 2.8, vol: 0.13 },
+      // Bar 5: Em9
+      { notes: [164.81, 246.94], dur: 2.8, vol: 0.19 },
+      { notes: [329.63], dur: 1.9, vol: 0.15 },
+      { notes: [369.99], dur: 1.9, vol: 0.15 },
+      { notes: [493.88], dur: 2.5, vol: 0.14 },
+      // Bar 6: A7sus4 -> A
+      { notes: [110.00, 220.00], dur: 2.8, vol: 0.19 },
+      { notes: [293.66], dur: 1.9, vol: 0.15 },
+      { notes: [329.63], dur: 2.0, vol: 0.15 },
+      { notes: [554.37], dur: 3.0, vol: 0.14 }
+    ];
+
+    function createWarmHallImpulse(audioCtx, durationSec = 2.3) {
+      const sampleRate = audioCtx.sampleRate;
+      const length = Math.floor(sampleRate * durationSec);
+      const buffer = audioCtx.createBuffer(2, length, sampleRate);
+      for (let ch = 0; ch < 2; ch += 1) {
+        const data = buffer.getChannelData(ch);
+        let prev = 0;
+        for (let i = 0; i < length; i += 1) {
+          const decay = Math.pow(1 - i / length, 2.7);
+          const white = (Math.random() * 2 - 1) * decay;
+          // Gentle low-pass smoothing for warm silk acoustics
+          prev = prev * 0.72 + white * 0.28;
+          data[i] = prev * 0.55;
+        }
+      }
+      return buffer;
+    }
+
+    function ensureContext() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return false;
+      if (!ctx) {
+        ctx = new AudioCtx();
+        masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+
+        const dryGain = ctx.createGain();
+        dryGain.gain.value = 0.72;
+        const wetGain = ctx.createGain();
+        wetGain.gain.value = 0.36;
+
+        reverbNode = ctx.createConvolver();
+        reverbNode.buffer = createWarmHallImpulse(ctx, 2.3);
+
+        masterGain.connect(dryGain);
+        dryGain.connect(ctx.destination);
+
+        masterGain.connect(reverbNode);
+        reverbNode.connect(wetGain);
+        wetGain.connect(ctx.destination);
+      }
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+      return true;
+    }
+
+    function playFeltNote(freq, dur, velocity) {
+      if (!ctx || !masterGain || !isPlaying) return;
+      const now = ctx.currentTime;
+
+      const oscMain = ctx.createOscillator();
+      const oscWarm = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const env = ctx.createGain();
+
+      oscMain.type = 'sine';
+      oscMain.frequency.setValueAtTime(freq, now);
+
+      oscWarm.type = 'triangle';
+      oscWarm.frequency.setValueAtTime(freq * 2, now);
+      const warmGain = ctx.createGain();
+      warmGain.gain.setValueAtTime(0.11, now);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(Math.min(1450, freq * 3.4), now);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(360, freq * 1.15), now + dur * 0.85);
+
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(velocity, now + 0.045);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      oscMain.connect(filter);
+      oscWarm.connect(warmGain);
+      warmGain.connect(filter);
+      filter.connect(env);
+      env.connect(masterGain);
+
+      oscMain.start(now);
+      oscWarm.start(now);
+      oscMain.stop(now + dur + 0.05);
+      oscWarm.stop(now + dur + 0.05);
+    }
+
+    function scheduleNextStep() {
+      if (!isPlaying) return;
+      const step = PHRASE[stepIndex % PHRASE.length];
+      step.notes.forEach((f, idx) => {
+        window.setTimeout(() => {
+          if (isPlaying) playFeltNote(f, step.dur, step.vol);
+        }, idx * 42);
+      });
+      stepIndex += 1;
+      loopTimer = window.setTimeout(scheduleNextStep, 760);
+    }
+
+    function syncButtonUi() {
+      const btn = document.getElementById('music-toggle-btn');
+      if (!btn) return;
+      const t = I18N[state.lang];
+      btn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+      const label = isPlaying ? t.musicMuteLabel : t.musicPlayLabel;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    }
+
+    function start() {
+      if (isPlaying) return;
+      if (!ensureContext()) return;
+      isPlaying = true;
+      userMuted = false;
+      const now = ctx.currentTime;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+      masterGain.gain.linearRampToValueAtTime(0.42, now + 1.5);
+      syncButtonUi();
+      scheduleNextStep();
+    }
+
+    function stop(manual = true) {
+      if (manual) userMuted = true;
+      isPlaying = false;
+      window.clearTimeout(loopTimer);
+      if (ctx && masterGain) {
+        const now = ctx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.45);
+      }
+      syncButtonUi();
+    }
+
+    function toggle() {
+      if (isPlaying) {
+        stop(true);
+      } else {
+        start();
+      }
+    }
+
+    function handleVisibility() {
+      if (document.hidden && isPlaying) {
+        stop(false);
+      } else if (!document.hidden && state.isEnvelopeOpen && !userMuted && !isPlaying) {
+        start();
+      }
+    }
+
+    return { start, stop, toggle, syncButtonUi, handleVisibility };
+  })();
+
   function openEnvelope() {
     if (state.isEnvelopeOpen) return;
     state.isEnvelopeOpen = true;
@@ -325,6 +534,9 @@
     const overlay = document.getElementById('envelope-overlay');
     const main = document.getElementById('invitation-main');
     const sealBtn = document.getElementById('wax-seal-btn');
+
+    // Unlock & fade in soft romantic background music synchronously on user tap
+    ambientMusic.start();
 
     overlay.classList.add('is-opening');
 
@@ -434,6 +646,11 @@
 
     const copyBtn = document.getElementById('copy-map-btn');
     if (copyBtn) copyBtn.addEventListener('click', copyMapsLink);
+
+    const musicBtn = document.getElementById('music-toggle-btn');
+    if (musicBtn) musicBtn.addEventListener('click', ambientMusic.toggle);
+
+    document.addEventListener('visibilitychange', ambientMusic.handleVisibility);
   }
 
   if (document.readyState === 'loading') {

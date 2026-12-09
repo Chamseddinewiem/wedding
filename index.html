@@ -7,10 +7,21 @@
   <title>Chamseddine &amp; Wiem — Wedding Invitation</title>
   <meta name="description" content="You are warmly invited to celebrate the wedding of Chamseddine &amp; Wiem on Monday, 21 December 2026 at 18:00 — Palais Kobbet Ennhas, Manouba." />
 
-  <!-- Open Graph / Messaging Link Preview -->
+  <!-- Open Graph / WhatsApp / Gmail Link Preview -->
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://chamseddinewiem.github.io/wedding/" />
   <meta property="og:title" content="Chamseddine &amp; Wiem — Wedding Invitation" />
   <meta property="og:description" content="Monday, 21 December 2026 · 18:00 · Palais Kobbet Ennhas, Manouba" />
+  <meta property="og:image" content="https://chamseddinewiem.github.io/wedding/assets/og-preview.png" />
+  <meta property="og:image:secure_url" content="https://chamseddinewiem.github.io/wedding/assets/og-preview.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Chamseddine &amp; Wiem Wedding Invitation — 21 December 2026, Palais Kobbet Ennhas, Manouba" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Chamseddine &amp; Wiem — Wedding Invitation" />
+  <meta name="twitter:description" content="Monday, 21 December 2026 · 18:00 · Palais Kobbet Ennhas, Manouba" />
+  <meta name="twitter:image" content="https://chamseddinewiem.github.io/wedding/assets/og-preview.png" />
 
   <!-- Inline Champagne-Gold Monogram Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232A2623' stroke='%23A9864B' stroke-width='3'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Georgia,serif' font-size='21' fill='%23FAF7F2'%3EC%26W%3C/text%3E%3C/svg%3E" />
@@ -89,15 +100,60 @@
   <!-- ========================================================= -->
   <main id="invitation-main" class="invitation-shell" aria-hidden="true">
     <article class="invite-card">
-      <!-- Subtle Inner Gold Frame Corners -->
+      <!-- Subtle Inner Gold Frame -->
       <span class="card-inner-frame" aria-hidden="true"></span>
 
-      <!-- Top Bar: Monogram & EN/AR Toggle -->
+      <!-- Palais Kobbet Ennhas Inspired Tunisian Arch & 4-Corner Arabesque Filigree -->
+      <svg class="palace-filigree" viewBox="0 0 440 760" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <!-- Subtle Beylical Palace Arch Silhouette -->
+        <path d="M52 746 V226 C52 122 126 56 220 56 C314 56 388 122 388 226 V746" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.2" />
+        <path d="M62 746 V229 C62 132 132 68 220 68 C308 68 378 132 378 229 V746" stroke="currentColor" stroke-opacity="0.11" stroke-width="0.9" stroke-dasharray="3 5" />
+        <!-- Top-Left Eight-Pointed Star Corner -->
+        <g stroke="currentColor" stroke-opacity="0.42" stroke-width="1">
+          <path d="M16 16 H52 M16 16 V52" />
+          <rect x="22" y="22" width="9" height="9" fill="currentColor" fill-opacity="0.09" />
+          <rect x="22" y="22" width="9" height="9" transform="rotate(45 26.5 26.5)" fill="currentColor" fill-opacity="0.09" />
+        </g>
+        <!-- Top-Right Eight-Pointed Star Corner -->
+        <g stroke="currentColor" stroke-opacity="0.42" stroke-width="1">
+          <path d="M424 16 H388 M424 16 V52" />
+          <rect x="409" y="22" width="9" height="9" fill="currentColor" fill-opacity="0.09" />
+          <rect x="409" y="22" width="9" height="9" transform="rotate(45 413.5 26.5)" fill="currentColor" fill-opacity="0.09" />
+        </g>
+        <!-- Bottom-Left Eight-Pointed Star Corner -->
+        <g stroke="currentColor" stroke-opacity="0.42" stroke-width="1">
+          <path d="M16 744 H52 M16 744 V708" />
+          <rect x="22" y="729" width="9" height="9" fill="currentColor" fill-opacity="0.09" />
+          <rect x="22" y="729" width="9" height="9" transform="rotate(45 26.5 733.5)" fill="currentColor" fill-opacity="0.09" />
+        </g>
+        <!-- Bottom-Right Eight-Pointed Star Corner -->
+        <g stroke="currentColor" stroke-opacity="0.42" stroke-width="1">
+          <path d="M424 744 H388 M424 744 V708" />
+          <rect x="409" y="729" width="9" height="9" fill="currentColor" fill-opacity="0.09" />
+          <rect x="409" y="729" width="9" height="9" transform="rotate(45 413.5 733.5)" fill="currentColor" fill-opacity="0.09" />
+        </g>
+      </svg>
+
+      <!-- Top Bar: Monogram + Music Toggle & EN/AR Switch -->
       <header class="card-header">
         <span class="monogram-mark" data-i18n="monogramSpaced">C &amp; W</span>
-        <div class="lang-toggle lang-toggle-compact" role="group" aria-label="Language selection">
-          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-btn" data-lang-btn="ar" aria-pressed="false">عربي</button>
+        <div class="header-controls">
+          <button
+            type="button"
+            id="music-toggle-btn"
+            class="music-btn"
+            aria-pressed="false"
+            aria-label="Toggle background music"
+            title="Toggle background music"
+          >
+            <span class="music-bars" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+          </button>
+          <div class="lang-toggle lang-toggle-compact" role="group" aria-label="Language selection">
+            <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang-btn="ar" aria-pressed="false">عربي</button>
+          </div>
         </div>
       </header>
 
